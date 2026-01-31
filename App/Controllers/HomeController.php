@@ -8,6 +8,6 @@ class HomeController {
         $message = "Xin chào, chào mừng đến với MVC!";
         $studentInfo = (new Student())->getInfo();
 
-        include 'view/home.php';
+        require __DIR__ . "/../../view/home.php";
     }
 }

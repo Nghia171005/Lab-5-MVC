@@ -1,41 +1,31 @@
 <!DOCTYPE html>
-<html>
-    <head>
-    <meta charset="UTF-8">
-    <title>Home MVC</title>
-</head>
-<body>
-    <h1><?= $message ?></h1>
-    <p><?= $studentInfo ?></p>
-</body>
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Danh sách sản phẩm</title>
-    <style>
-        table { border-collapse: collapse; width: 70%; }
-        th, td { border: 1px solid #ccc; padding: 8px; }
-        th { background: #f4f4f4; }
-    </style>
+    <title>Home MVC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
+<body class="container mt-4">
 
-<h2>Danh sách sản phẩm</h2>
+    <h1>
+        <?= htmlspecialchars($message ?? 'Chào mừng đến với Mini MVC') ?>
+    </h1>
 
-<table>
-    <tr>
-        <th>ID</th>
-        <th>Tên sản phẩm</th>
-        <th>Giá</th>
-    </tr>
+    <?php if (!empty($studentInfo)): ?>
+        <p><?= htmlspecialchars($studentInfo) ?></p>
+    <?php endif; ?>
 
-    <!-- <?php foreach ($products as $p): ?> -->
-    <tr>
-        <td><?= $p['id'] ?></td>
-        <td><?= $p['name'] ?></td>
-        <td><?= number_format($p['price']) ?> đ</td>
-    </tr>
-    <?php endforeach; ?>
-</table>
+    <hr>
+
+    <div class="d-flex gap-2">
+        <a href="index.php?page=product_list" class="btn btn-primary">
+            📦 Danh sách sản phẩm
+        </a>
+
+        <a href="index.php?page=product_add" class="btn btn-success">
+            ➕ Thêm sản phẩm
+        </a>
+    </div>
 
 </body>
 </html>
